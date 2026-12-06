@@ -285,7 +285,7 @@ The conversion lift and incremental revenue KPIs retain their control-based comp
 
 ### Power BI Workbook
 
-The Power BI workbook is available in the dashboard/ directory.
+[Download Power BI Workbook (.pbix)](dashboard/Email_Marketing_AB_Testing.pbix)
 
 Download and open the PBIX file using Power BI Desktop to explore all three report pages and their interactive features.
 
