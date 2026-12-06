@@ -1,0 +1,4 @@
+experiment_group,total_customers,total_visits,total_conversions,visit_rate_percent,conversion_rate_percent,total_revenue,revenue_per_customer
+Mens E-Mail,21307,3894,267,18.28,1.25,30311.69,1.42
+No E-Mail,21306,2262,122,10.62,0.57,13908.33,0.65
+Womens E-Mail,21387,3238,189,15.14,0.88,23038.11,1.08

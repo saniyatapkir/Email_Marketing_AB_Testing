@@ -1,0 +1,4 @@
+segment,customers,visits,conversions,total_revenue,average_revenue_per_customer,average_spend_per_converter,visit_rate,conversion_rate
+No E-Mail,21306,2262,122,13908.33,0.65,114.0,10.62,0.57
+Mens E-Mail,21307,3894,267,30311.69,1.42,113.53,18.28,1.25
+Womens E-Mail,21387,3238,189,23038.11,1.08,121.89,15.14,0.88

@@ -1,0 +1,7 @@
+segment,newbie,customers,conversions,revenue,conversion_rate,revenue_per_customer
+Mens E-Mail,0,10621,148,16072.94,1.39,1.51
+Mens E-Mail,1,10686,119,14238.75,1.11,1.33
+No E-Mail,0,10611,82,9925.0,0.77,0.94
+No E-Mail,1,10695,40,3983.33,0.37,0.37
+Womens E-Mail,0,10624,92,11147.84,0.87,1.05
+Womens E-Mail,1,10763,97,11890.27,0.9,1.1
