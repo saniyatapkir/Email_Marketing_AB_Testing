@@ -18,7 +18,7 @@ The analysis evaluates campaign performance, customer engagement, conversion lif
 | Total Revenue | $67,258.13 |
 | Combined Conversion Lift | 86.5% |
 | Email Treatment Revenue per Customer | $1.25 |
-| Estimated Incremental Revenue | $25.49K |
+| Estimated Incremental Revenue | $25.48K |
 | Mens E-Mail Contribution to Incremental Revenue | Approximately 64% |
 
 ## Business Objectives
@@ -145,6 +145,8 @@ Developed an interactive three-page Power BI report using DAX measures, KPI card
 
 ![Executive Dashboard](dashboard/screenshots/01_executive_dashboard.png)
 
+The saved preview shows $25.49K. The full-precision experiment calculation is $25,479.61, shown as $25.48K in this README.
+
 The Executive Dashboard provides a consolidated overview of campaign performance, conversion lift, incremental revenue, customer behaviour and statistical evidence.
 
 Two additional report pages provide supporting campaign analysis and customer-level analytical insights.
@@ -184,7 +186,7 @@ The combined email treatment groups achieved approximately 86.5% relative conver
 |---|---:|
 | Mens E-Mail | Approximately $16.4K |
 | Womens E-Mail | Approximately $9.1K |
-| Total | Approximately $25.49K |
+| Total | Approximately $25.48K |
 
 The Mens E-Mail campaign contributed approximately 64% of total estimated incremental revenue.
 
@@ -305,7 +307,7 @@ Download and open the PBIX file using Power BI Desktop to explore all three repo
 | Metric | Result |
 |---|---:|
 | Email Treatment Customers | 42,694 |
-| Estimated Incremental Revenue | $25.49K |
+| Estimated Incremental Revenue | $25.48K |
 | Combined Relative Conversion Lift | 86.5% |
 | Mens E-Mail Contribution | Approximately 64% |
 
@@ -355,15 +357,21 @@ The dashboard directory contains the Power BI workbook, while the reports direct
 
 ### Setup and Execution
 
-1. Download the original CSV dataset using the GitHub dataset link provided above.
-2. Create the data/raw/ directory if it does not exist.
-3. Rename the downloaded CSV file to hillstrom.csv and place it inside data/raw/.
-4. Install the required Python packages using requirements.txt.
-5. Run the data validation, cleaning and exploratory analysis scripts.
-6. Run the statistical and robustness analysis scripts.
-7. Configure a local MySQL connection using environment variables.
-8. Load the cleaned dataset into MySQL and execute the SQL queries.
-9. Open the Power BI workbook to explore the interactive report.
+1. Download the source CSV linked above. Save it as `data/raw/hillstrom.csv`.
+2. From the repository root, run:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   python src/main.py
+   python src/data_cleaning.py
+   python src/eda.py
+   python src/statistical_analysis.py
+   python src/robustness_analysis.py
+   ```
+
+3. Run `sql/schema.sql` in MySQL 8 or later. In MySQL Workbench, use the Table Data Import Wizard to import `data/processed/hillstrom_cleaned.csv` into the empty `hillstrom_ab_testing.hillstrom_customers` table. Match the CSV headers to the column names and verify that 64,000 rows were imported. Import once because the source has no unique customer ID.
+4. Create a local `.env` file with `DB_HOST`, `DB_PORT` (usually `3306`), `DB_USER`, `DB_PASSWORD`, and `DB_NAME=hillstrom_ab_testing`. Run `python src/sql_analysis.py` to export the query results, or run `sql/analysis_queries.sql` directly with `hillstrom_ab_testing` selected.
+5. Open the packaged report in Power BI Desktop to explore the report.
 
 Standalone raw and processed datasets, database credentials, virtual environments and temporary Python files are excluded from version control.
 

@@ -92,27 +92,14 @@ def main():
         summary["conversions"] / summary["customers"] * 100
     )
 
-    summary["average_revenue_per_customer"] = (
-        summary["average_revenue_per_customer"].round(2)
-    )
-
-    summary["average_spend_per_converter"] = (
-        summary["average_spend_per_converter"].round(2)
-    )
-
-    summary["visit_rate"] = summary["visit_rate"].round(2)
-    summary["conversion_rate"] = summary["conversion_rate"].round(2)
-
-    summary["total_revenue"] = summary["total_revenue"].round(2)
-
     summary = summary.set_index("segment").reindex(
         ["No E-Mail", "Mens E-Mail", "Womens E-Mail"]
     ).reset_index()
 
     print("\nCUSTOMER BEHAVIOUR SUMMARY")
-    print(summary.to_string(index=False))
+    print(summary.round(2).to_string(index=False))
 
-    summary.to_csv(
+    summary.round(2).to_csv(
         reports_folder / "experiment_group_summary.csv",
         index=False
     )
@@ -225,11 +212,11 @@ def main():
 
         campaign_results.append({
             "campaign": group,
-            "visit_lift_percentage_points": round(visit_lift, 4),
+            "visit_lift_percentage_points": round(visit_lift, 2),
             "conversion_lift_percentage_points": round(
-                conversion_lift, 4
+                conversion_lift, 2
             ),
-            "revenue_lift_per_customer": round(revenue_lift, 4)
+            "revenue_lift_per_customer": round(revenue_lift, 2)
         })
 
     lift_df = pd.DataFrame(campaign_results)
